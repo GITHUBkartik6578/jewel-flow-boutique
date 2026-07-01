@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 10% 6%;
+    --foreground: 210 5% 90%;
+
+    --card: 210 20% 15%;
+    --card-foreground: 210 5% 78%;
+
+    --popover: 210 20% 15%;
+    --popover-foreground: 210 5% 78%;
+
+    --primary: 175 95% 69%;
+    --primary-foreground: 210 10% 6%;
+
+    --secondary: 210 20% 15%;
+    --secondary-foreground: 210 5% 78%;
+
+    --muted: 210 20% 15%;
+    --muted-foreground: 210 10% 50%;
+
+    --accent: 177 38% 46%;
+    --accent-foreground: 210 5% 78%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 5% 78%;
+
+    --border: 210 20% 25%;
+    --input: 210 20% 15%;
+    --ring: 175 95% 69%;
+
+    --radius: 0.5rem;
+
+    /* Cyan Color Palette */
+    --cyan-50: 175 100% 97%;
+    --cyan-100: 175 95% 89%;
+    --cyan-200: 175 90% 78%;
+    --cyan-300: 175 85% 65%;
+    --cyan-400: 175 80% 55%;
+    --cyan-500: 175 95% 69%;
+    --cyan-600: 177 38% 46%;
+    --cyan-700: 177 45% 35%;
+    --cyan-800: 177 50% 25%;
+    --cyan-900: 177 55% 15%;
+
+    --dark-navy: 210 10% 6%;
+    --dark-gray: 210 20% 15%;
+    --light-gray: 210 5% 78%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--cyan-500)), hsl(var(--cyan-600)));
+    --gradient-subtle: linear-gradient(135deg, hsl(var(--dark-navy)), hsl(var(--dark-gray)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--dark-navy)), hsl(var(--cyan-900)));
+
+    /* Shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(var(--dark-navy) / 0.25);
+    --shadow-cyan: 0 10px 30px -10px hsl(var(--cyan-600) / 0.3);
+    --shadow-elegant: 0 4px 20px -4px hsl(var(--dark-navy) / 0.15);
+
+    /* Transitions */
+    --transition-luxury: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s ease-out;
+
+    /* Dark Theme Sidebar Colors */
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 41 88% 50%;
+    --sidebar-primary-foreground: 240 5.9% 10%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 41 88% 50%;
+  }
+
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  html {
+    @apply bg-background;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  /* Dark Theme Button Variants */
+  .btn-luxury {
+    @apply bg-primary hover:bg-accent text-primary-foreground font-semibold px-8 py-3 rounded-lg;
+    @apply transform hover:scale-105 transition-all duration-300 ease-out;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+    box-shadow: 0 10px 30px -10px hsl(var(--primary) / 0.4);
+  }
+
+  .btn-luxury:hover {
+    box-shadow: 0 25px 50px -12px hsl(var(--accent) / 0.3);
+  }
+
+  .btn-outline-luxury {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground;
+    @apply font-semibold px-8 py-3 rounded-lg transition-all duration-300 ease-out;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost-luxury {
+    @apply text-foreground hover:bg-primary/20 hover:text-primary;
+    @apply font-medium px-6 py-2 rounded-lg transition-all duration-300 ease-out;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-dark {
+    @apply bg-foreground text-background hover:bg-foreground/90;
+    @apply font-semibold px-6 py-3 rounded-lg transition-all duration-300 ease-out;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Product Card Dark Theme Styles */
+  .product-card {
+    @apply bg-card border border-border rounded-xl overflow-hidden;
+    @apply hover:scale-105 transform transition-all duration-500 ease-out;
+    box-shadow: 0 4px 20px -4px hsl(var(--foreground) / 0.1);
+  }
+
+  .product-card:hover {
+    box-shadow: 0 25px 50px -12px hsl(var(--foreground) / 0.15);
+  }
+
+  .product-card:hover .product-image {
+    @apply scale-110;
+  }
+
+  .product-image {
+    @apply transition-transform duration-700 ease-out;
+  }
+
+  /* Dark Theme Text Styles */
+  .text-luxury-heading {
+    @apply font-serif text-foreground font-bold;
+  }
+
+  .text-luxury-body {
+    @apply font-sans text-muted-foreground;
+  }
+
+  /* Animation Classes */
+  .hover-lift {
+    @apply transform hover:scale-105 hover:-translate-y-2;
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .fade-in-up {
+    @apply opacity-0 translate-y-8;
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  /* Shopping Cart Animations */
+  .cart-item-enter {
+    @apply animate-scale-in;
+  }
+
+  .cart-item-exit {
+    @apply animate-fade-out;
+  }
+
+  /* Luxury Loading States */
+  .luxury-skeleton {
+    @apply bg-gradient-to-r from-cyan-100 via-cyan-200 to-cyan-100;
+    @apply animate-shimmer bg-[length:200%_100%];
+  }
+
+  /* Shadow Utilities */
+  .shadow-elegant {
+    box-shadow: 0 4px 20px -4px hsl(var(--dark-navy) / 0.15);
+  }
+
+  .shadow-luxury {
+    box-shadow: 0 25px 50px -12px hsl(var(--dark-navy) / 0.25);
+  }
+}
